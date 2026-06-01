@@ -55,23 +55,6 @@
                 Bạn có thể thêm câu hỏi mới, cập nhật nội dung và xem lịch sử
                 làm bài của học sinh ngay từ đây.
               </p>
-              <div class="d-flex flex-wrap gap-2">
-                <button
-                  class="btn btn-primary rounded-pill px-3"
-                  type="button"
-                  data-bs-toggle="modal"
-                  data-bs-target="#addQuestionModal"
-                >
-                  <i class="bi bi-plus-circle me-1"></i> Thêm câu hỏi
-                </button>
-                <button
-                  class="btn btn-outline-secondary rounded-pill px-3"
-                  type="button"
-                  onclick="document.querySelector('#history-tab').click()"
-                >
-                  <i class="bi bi-clock-history me-1"></i> Xem lịch sử
-                </button>
-              </div>
             </div>
             <div class="col-xl-4">
               <div class="admin-kpi-grid">
@@ -108,14 +91,27 @@
               <p class="eyebrow mb-1">Quản lý nội dung</p>
               <h3 class="h5 mb-0">Danh sách câu hỏi</h3>
             </div>
-            <button
-              class="btn btn-primary rounded-pill px-3"
-              type="button"
-              data-bs-toggle="modal"
-              data-bs-target="#addQuestionModal"
-            >
-              <i class="bi bi-plus-circle me-1"></i> Thêm câu hỏi mới
-            </button>
+            <div class="d-flex gap-2">
+              <button
+                class="btn btn-primary rounded-pill px-3"
+                type="button"
+                data-bs-toggle="modal"
+                data-bs-target="#addQuestionModal"
+              >
+                <i class="bi bi-plus-circle me-1"></i> Thêm câu hỏi mới
+              </button>
+              <button
+                class="btn btn-outline-secondary rounded-pill px-3"
+                type="button"
+                onclick="
+                  document
+                    .getElementById('history-section')
+                    .scrollIntoView({ behavior: 'smooth' })
+                "
+              >
+                <i class="bi bi-clock-history me-1"></i> Xem lịch sử
+              </button>
+            </div>
           </div>
           <div class="card-body p-0">
             <div class="table-responsive">
@@ -134,28 +130,38 @@
           </div>
         </section>
 
-        <section class="admin-card shadow-sm mb-4">
+        <section class="admin-card shadow-sm mb-4" id="history-section">
           <div
             class="card-header px-4 py-3 d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-2"
           >
             <div>
-              <p class="eyebrow mb-1">Theo dõi kết quả</p>
-              <h3 class="h5 mb-0">Lịch sử làm bài của học sinh</h3>
+              <p class="eyebrow mb-1">
+                <i class="bi bi-graph-up"></i> Thống kê kết quả
+              </p>
+              <h3 class="h5 mb-0">Danh sách kết quả làm bài</h3>
+              <p class="text-muted small mb-0">
+                Theo dõi tiến độ và kết quả học tập của các học sinh
+              </p>
             </div>
-            <span class="admin-chip"
-              ><i class="bi bi-activity"></i> Cập nhật real-time</span
-            >
           </div>
           <div class="card-body p-0">
             <div class="table-responsive">
               <table class="table admin-table mb-0 align-middle">
-                <thead class="table-light">
+                <thead class="table-dark">
                   <tr>
-                    <th class="ps-4">Học sinh</th>
-                    <th>Chủ đề</th>
-                    <th>Điểm số</th>
-                    <th>Thời gian</th>
-                    <th class="text-end pe-4">Xóa</th>
+                    <th class="ps-4 py-3 fw-bold">
+                      <i class="bi bi-person-circle"></i> Học sinh
+                    </th>
+                    <th class="py-3 fw-bold">
+                      <i class="bi bi-book"></i> Chủ đề
+                    </th>
+                    <th class="py-3 fw-bold">
+                      <i class="bi bi-percent"></i> Điểm số
+                    </th>
+                    <th class="py-3 fw-bold">
+                      <i class="bi bi-clock-history"></i> Thời gian
+                    </th>
+                    <th class="text-end pe-4 py-3 fw-bold">Hành động</th>
                   </tr>
                 </thead>
                 <tbody id="admin-result-list"></tbody>

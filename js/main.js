@@ -1,22 +1,34 @@
 function normalizeText(value) {
     if (!value) return "";
-    try {
-        return decodeURIComponent(escape(value));
-    } catch (error) {
-        return value;
-    }
+    return value.toString().trim();
 }
 
-function demoImageForTopic(index) {
-    const images = [
-        "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1513258496099-48168024aec0?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1516321497487-e288fb19713f?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1488190211105-8b0e65b80b4e?auto=format&fit=crop&w=900&q=80",
-        "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?auto=format&fit=crop&w=900&q=80"
-    ];
-    return images[index % images.length];
+function demoImageForTopic(name) {
+    const lowerName = name.toLowerCase();
+    
+    // Map các từ khóa liên quan đến môn học sang ảnh Unsplash tương ứng
+    const imageMap = {
+        "toán": "https://cdn.tgdd.vn/Files/2020/12/02/1310915/microsoftmathsolver3-_3000x1688-800-resize.jpg", // Ảnh toán học
+        "tin học": "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?q=80&w=1000&auto=format&fit=crop",
+        "công nghệ": "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1000&auto=format&fit=crop", // Ảnh công nghệ
+        "lịch sử": "https://images.unsplash.com/photo-1461360370896-922624d12aa1?q=80&w=1000&auto=format&fit=crop",
+        "địa lý": "https://images.unsplash.com/photo-1521295121783-8a321d551ad2?q=80&w=1000&auto=format&fit=crop",
+        "anh": "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?q=80&w=1000&auto=format&fit=crop",
+        "văn": "https://images.unsplash.com/photo-1455390582262-044cdead277a?q=80&w=1000&auto=format&fit=crop",
+        "Hóa": "https://images.unsplash.com/photo-1532187863486-abf91ad1b260?q=80&w=1000&auto=format&fit=crop", // Ảnh hóa học
+        "sinh": "https://images.unsplash.com/photo-1530210124550-912dc1381cb8?q=80&w=1000&auto=format&fit=crop",
+        "lý": "https://images.unsplash.com/photo-1636466497217-26a8cbeaf0aa?q=80&w=1000&auto=format&fit=crop",
+        "kinh tế và pháp luật": "https://s-aicmscdn.vietnamhoinhap.vn/vnhn-media/18/7/20/7_phap-luat-kinh-te.jpg?md5=WC7RTWwahug4d7SC1DTmCw&expires=1780280336",
+        "kỹ năng mềm": "https://unica.vn/media/imagesck/1628308833_tam-quan-trong-ky-nang-mem-va-ky-nang-cung.png?v=1628308833"
+    };
+    for (const key in imageMap) {
+        if (lowerName.includes(key)) {
+            return imageMap[key];
+        }
+    }
+
+    // Ảnh mặc định nếu không khớp từ khóa nào
+    return "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?q=80&w=1000&auto=format&fit=crop";
 }
 
 $(document).ready(function () {
@@ -53,14 +65,13 @@ $(document).ready(function () {
                 const description = normalizeText(t.description) || "Bộ câu hỏi được thiết kế để giúp bạn luyện tập nhanh và hiệu quả.";
                 const image = /^(https?:)?\/\//i.test(String(t.image || ""))
                     ? t.image
-                    : demoImageForTopic(index);
+                    : demoImageForTopic(name);
 
                 return `
                     <div class="col-lg-4 col-md-6 subject-item">
                         <article class="topic-card subject-card h-100">
                             <div class="subject-visual">
                                 <img src="${image}" alt="${name}" />
-                                <span class="subject-badge">Demo ${index + 1}</span>
                             </div>
                             <div class="subject-body">
                                 <p class="eyebrow">Môn học</p>
@@ -256,4 +267,29 @@ $("#searchSubject").on("keyup", function () {
     const matches = text.includes(keyword);
     $(this).toggle(matches);
   });
+});
+
+// Xử lý đăng nhập Admin
+const ADMIN_USERNAME = "admin123";
+const ADMIN_PASSWORD = "1234567";
+
+$("#openAdminLoginBtn").click(function() {
+    new bootstrap.Modal(document.getElementById('adminLoginModal')).show();
+});
+
+$("#adminLoginForm").submit(function(e) {
+    e.preventDefault();
+    const username = $("#adminUsername").val();
+    const password = $("#adminPassword").val();
+    const errorDiv = $("#adminLoginError");
+
+    if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+        // Đăng nhập thành công
+        localStorage.setItem('adminLoggedIn', 'true');
+        window.location.href = 'admin.html';
+    } else {
+        // Đăng nhập thất bại
+        errorDiv.removeClass('d-none');
+        $("#adminPassword").val('');
+    }
 });
